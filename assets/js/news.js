@@ -26,7 +26,7 @@
       var ext = /^https?:/.test(n.link);
       li.innerHTML = '<a href="' + n.link + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + meta + body + '</a>';
     } else {
-      li.innerHTML = meta + body;
+      li.innerHTML = '<div>' + meta + body + '</div>';
     }
     return li;
   }

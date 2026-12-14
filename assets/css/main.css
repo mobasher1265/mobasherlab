@@ -310,7 +310,7 @@ h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.25; }
 }
 .news-list { list-style: none; margin: 0; padding: 0; }
 .news-item { border-bottom: 1px solid var(--line); }
-.news-item > a, .news-item > p { display: block; padding: .75rem 0; color: inherit; }
+.news-item > a, .news-item > div, .news-item > p { display: block; padding: .75rem 0; color: inherit; }
 .news-item > a:hover .news-text { color: var(--gold-bright); }
 .news-meta { display: flex; gap: .6rem; flex-wrap: wrap; align-items: baseline; font-family: var(--font-mono); font-size: .64rem; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .25rem; }
 .news-meta time { color: var(--gold-bright); }
@@ -319,7 +319,7 @@ h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.25; }
 .news-text b { font-weight: 600; }
 .news-all { display: inline-block; margin-top: .8rem; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-bright); }
 .news-all:hover { color: #fff; }
-.news-page .news-item > a, .news-page .news-item > p { padding: 1.2rem 0; }
+.news-page .news-item > a, .news-page .news-item > div, .news-page .news-item > p { padding: 1.2rem 0; }
 .news-page .news-text { font-size: 1.02rem; }
 .news-page .news-meta { font-size: .7rem; }
 .hero-eyebrow {
