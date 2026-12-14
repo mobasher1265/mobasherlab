@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/main.css?v=20261214b">
+<link rel="stylesheet" href="assets/css/main.css?v=20261214c">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -56,29 +56,29 @@
   1. Resize it to about 2000 px wide and put it in assets/img/gallery/.
   2. Copy one <figure class="photo-card"> block below and edit the image path,
      the alt text, the title and the description. Newest first.
-  3. Cards take a third of the row. Add photo-card--wide to the class for two
-     thirds, or photo-card--half to two photos that should sit side by side at
-     the same size.
+  3. All cards are the same width, two per row. Photos are shown at 4:3; for
+     another shape, add style="aspect-ratio:WIDTH/HEIGHT" to the photo-img div so
+     nothing is cropped.
 -->
 <main id="main">
   <section class="section">
     <div class="container container--gallery">
       <div class="photo-grid">
-        <figure id="richard-ellis-2026" class="photo-card photo-card--wide reveal">
-          <div class="photo-img" data-zoom><img src="assets/img/gallery/richard-ellis-public-talk.jpg" width="2000" height="1335" alt="Aryana Haghjoo, Bahram Mobasher, Azin Mobasher and Richard Ellis smiling outside the UCR Fine Arts building at night" loading="lazy" style="object-position:50% 35%"></div>
+        <figure id="richard-ellis-2026" class="photo-card reveal">
+          <div class="photo-img" data-zoom style="aspect-ratio:2000/1335"><img src="assets/img/gallery/richard-ellis-public-talk.jpg" width="2000" height="1335" alt="Aryana Haghjoo, Bahram Mobasher, Azin Mobasher and Richard Ellis smiling outside the UCR Fine Arts building at night" loading="lazy" style="object-position:50% 35%"></div>
           <figcaption>
             <span class="photo-title">Richard Ellis visits UC Riverside, November 2026</span>
             <span class="photo-desc">Richard Ellis gave a public talk at UCR. From left: Aryana Haghjoo, Bahram Mobasher, Azin Mobasher (Bahram&rsquo;s spouse) and Richard Ellis.</span>
           </figcaption>
         </figure>
-        <figure id="sogol-sanjaripour-defense-2026" class="photo-card photo-card--half reveal">
+        <figure id="sogol-sanjaripour-defense-2026" class="photo-card reveal">
           <div class="photo-img" data-zoom><img src="assets/img/gallery/sogol-sanjaripour-defense-group.jpg" width="1280" height="960" alt="A large group of people gathered in a UCR classroom in front of two screens showing the title slide of Sogol Sanjaripour&rsquo;s dissertation defense" loading="lazy"></div>
           <figcaption>
             <span class="photo-title">Sogol Sanjaripour&rsquo;s Ph.D. defense, October 2026</span>
             <span class="photo-desc">Group members, colleagues and friends after Sogol&rsquo;s defense, &ldquo;Learning Representations of Galaxies: From Self-Organizing Maps to Foundation Models.&rdquo;</span>
           </figcaption>
         </figure>
-        <figure class="photo-card photo-card--half reveal">
+        <figure class="photo-card reveal">
           <div class="photo-img" data-zoom><img src="assets/img/gallery/sogol-sanjaripour-defense.jpg" width="1280" height="960" alt="Bahram Mobasher, Sogol Sanjaripour, Gabriela Canalizo and Simeon Bird standing in front of the title slide of Sogol&rsquo;s dissertation defense" loading="lazy"></div>
           <figcaption>
             <span class="photo-title">Congratulations, Dr. Sanjaripour!</span>
@@ -92,7 +92,7 @@
             <span class="photo-desc">Nobel laureate Adam Riess with the group and colleagues at the Mobasher home during his visit to UCR.</span>
           </figcaption>
         </figure>
-        <figure class="photo-card photo-card--wide reveal">
+        <figure class="photo-card reveal">
           <div class="photo-img" data-zoom style="aspect-ratio:939/527"><img src="assets/img/gallery/euclid-us-2025-group.jpg" width="939" height="527" alt="Bahram Mobasher standing with eleven current and former students in front of an ivy-covered wall" loading="lazy"></div>
           <figcaption>
             <span class="photo-title">After the Euclid US meeting, April 2025</span>
