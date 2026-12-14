@@ -1,0 +1,194 @@
+{
+ "note": "Group papers missing from publications.json. Edited by hand; the weekly ADS refresh does not touch this file. See README.md.",
+ "papers": [
+  {
+   "url": "https://doi.org/10.3847/1538-4357/ae7b26",
+   "title": "The Fraction of Clumpy Galaxies in JADES Over 2 < z < 9",
+   "authors": "de la Vega, Alexander; Mobasher, Bahram; Sattari, Zahra; et al.",
+   "first_author": "de la Vega, Alexander",
+   "pub": "The Astrophysical Journal",
+   "year": "2026",
+   "fulltext": "https://arxiv.org/pdf/2508.14972"
+  },
+  {
+   "url": "https://doi.org/10.3847/1538-4357/ae5bac",
+   "title": "Large-scale Structure in COSMOS-Web: Tracing Galaxy Evolution in the Cosmic Web up to z ∼ 7 with the Largest JWST Survey",
+   "authors": "Hatamnia, Hossein; Mobasher, Bahram; Taamoli, Sina; et al.",
+   "first_author": "Hatamnia, Hossein",
+   "pub": "The Astrophysical Journal",
+   "year": "2026",
+   "fulltext": "https://arxiv.org/pdf/2511.10727"
+  },
+  {
+   "url": "https://arxiv.org/abs/2612.00137",
+   "title": "Galaxy Evolution Across Cluster, Filament, and Field Environments in COSMOS-Web: Star Formation, Mass Assembly, and the Role of Filaments in Quenching",
+   "authors": "Hatamnia, Hossein; Mobasher, Bahram; Newman, Andrew B.; et al.",
+   "first_author": "Hatamnia, Hossein",
+   "pub": "arXiv preprint",
+   "year": "2026",
+   "fulltext": "https://arxiv.org/pdf/2612.00137"
+  },
+  {
+   "url": "https://arxiv.org/abs/2610.07710",
+   "title": "The Role of the Cosmic Web in Galaxy Evolution Across 0.4 < z < 4",
+   "authors": "Taamoli, Sina; Mobasher, Bahram; Hatamnia, Hossein; et al.",
+   "first_author": "Taamoli, Sina",
+   "pub": "arXiv preprint",
+   "year": "2026",
+   "fulltext": "https://arxiv.org/pdf/2610.07710"
+  },
+  {
+   "url": "https://arxiv.org/abs/2609.05611",
+   "title": "Discovery of Very Minor Merger-Induced Star-forming Clumps at z = 3.33 with JWST",
+   "authors": "de la Vega, Alexander; Mobasher, Bahram",
+   "first_author": "de la Vega, Alexander",
+   "pub": "arXiv preprint",
+   "year": "2026",
+   "fulltext": "https://arxiv.org/pdf/2609.05611"
+  },
+  {
+   "url": "https://arxiv.org/abs/2607.14295",
+   "title": "Enhancing WISE Infrared Imaging to Spitzer Resolution Using Deep Learning Super-Resolution",
+   "authors": "Rezaee, Saeed; Hemmati, Shoubaneh; Mobasher, Bahram; et al.",
+   "first_author": "Rezaee, Saeed",
+   "pub": "The Astrophysical Journal (accepted)",
+   "year": "2026",
+   "fulltext": "https://arxiv.org/pdf/2607.14295"
+  },
+  {
+   "url": "https://arxiv.org/abs/2606.25610",
+   "title": "The Galaxy's Guide to the Tokenizer: A Benchmark for Scientific Foundation Models",
+   "authors": "Sanjaripour, Sogol; Smith, Michael J.; Pérez-Carrasco, Manuel; et al.",
+   "first_author": "Sanjaripour, Sogol",
+   "pub": "Conference on Physics and AI (PAI 2026)",
+   "year": "2026",
+   "fulltext": "https://arxiv.org/pdf/2606.25610"
+  },
+  {
+   "url": "https://arxiv.org/abs/2603.18357",
+   "title": "Learning to See Sharper: A Physics-Informed Artificial Intelligence Framework for Super-Resolving Galaxy Spectra",
+   "authors": "Haghjoo, Aryana; Hemmati, Shoubaneh; Mobasher, Bahram; et al.",
+   "first_author": "Haghjoo, Aryana",
+   "pub": "arXiv preprint",
+   "year": "2026",
+   "fulltext": "https://arxiv.org/pdf/2603.18357"
+  },
+  {
+   "url": "https://arxiv.org/abs/2501.09066",
+   "title": "Searching for Quiescent Galaxies over 3 < z < 6 in JWST Surveys Using Manifold Learning",
+   "authors": "de la Vega, Alexander; Babcock, Mitchell D.; Mobasher, Bahram; et al.",
+   "first_author": "de la Vega, Alexander",
+   "pub": "arXiv preprint",
+   "year": "2025",
+   "fulltext": "https://arxiv.org/pdf/2501.09066"
+  },
+  {
+   "url": "https://doi.org/10.1088/0004-637x/808/1/101",
+   "title": "A Critical Assessment of Stellar Mass Measurement Methods",
+   "authors": "Mobasher, Bahram; Dahlen, Tomas; Ferguson, Henry C.; et al.",
+   "first_author": "Mobasher, Bahram",
+   "pub": "The Astrophysical Journal",
+   "year": "2015",
+   "fulltext": "https://arxiv.org/pdf/1505.01501"
+  },
+  {
+   "url": "https://doi.org/10.1088/0004-637x/805/2/121",
+   "title": "A Comparative Study of Density Field Estimation for Galaxies: New Insights into the Evolution of Galaxies with Environment in COSMOS out to z ∼ 3",
+   "authors": "Darvish, Behnam; Mobasher, Bahram; Sobral, David; et al.",
+   "first_author": "Darvish, Behnam",
+   "pub": "The Astrophysical Journal",
+   "year": "2015",
+   "fulltext": "https://arxiv.org/pdf/1503.07879"
+  },
+  {
+   "url": "https://doi.org/10.1088/0004-637x/785/2/153",
+   "title": "Physical Properties of Emission-line Galaxies at z ∼ 2 from Near-infrared Spectroscopy with Magellan FIRE",
+   "authors": "Masters, Daniel; McCarthy, Patrick; Siana, Brian; et al.",
+   "first_author": "Masters, Daniel",
+   "pub": "The Astrophysical Journal",
+   "year": "2014",
+   "fulltext": "https://arxiv.org/pdf/1402.0510"
+  },
+  {
+   "url": "https://doi.org/10.1088/0004-637x/796/1/51",
+   "title": "Cosmic Web and Star Formation Activity in Galaxies at z ∼ 1",
+   "authors": "Darvish, B.; Sobral, D.; Mobasher, B.; et al.",
+   "first_author": "Darvish, B.",
+   "pub": "The Astrophysical Journal",
+   "year": "2014",
+   "fulltext": "https://arxiv.org/pdf/1409.7695"
+  },
+  {
+   "url": "https://doi.org/10.1088/0004-637x/794/1/68",
+   "title": "A Study of Massive and Evolved Galaxies at High Redshift",
+   "authors": "Nayyeri, H.; Mobasher, B.; Hemmati, S.; et al.",
+   "first_author": "Nayyeri, H.",
+   "pub": "The Astrophysical Journal",
+   "year": "2014",
+   "fulltext": "https://arxiv.org/pdf/1408.3684"
+  },
+  {
+   "url": "https://doi.org/10.1088/0004-637x/797/2/108",
+   "title": "Kiloparsec-scale Properties of Emission-line Galaxies",
+   "authors": "Hemmati, Shoubaneh; Miller, Sarah H.; Mobasher, Bahram; et al.",
+   "first_author": "Hemmati, Shoubaneh",
+   "pub": "The Astrophysical Journal",
+   "year": "2014",
+   "fulltext": "https://arxiv.org/pdf/1409.4791"
+  },
+  {
+   "url": "https://doi.org/10.1088/0004-637x/755/2/169",
+   "title": "Evolution of the Quasar Luminosity Function over 3 < z < 5 in the COSMOS Survey Field",
+   "authors": "Masters, D.; Capak, P.; Salvato, M.; et al.",
+   "first_author": "Masters, D.",
+   "pub": "The Astrophysical Journal",
+   "year": "2012",
+   "fulltext": "https://arxiv.org/pdf/1207.2154"
+  },
+  {
+   "url": "https://doi.org/10.1088/0004-637x/760/2/128",
+   "title": "Lyα Emission from High-redshift Sources in COSMOS",
+   "authors": "Mallery, Ryan P.; Mobasher, Bahram; Capak, Peter; et al.",
+   "first_author": "Mallery, Ryan P.",
+   "pub": "The Astrophysical Journal",
+   "year": "2012",
+   "fulltext": "https://arxiv.org/pdf/1208.6031"
+  },
+  {
+   "url": "https://doi.org/10.1088/0004-637x/754/2/120",
+   "title": "A New Infrared Color Criterion for the Selection of 0 < z < 7 AGNs: Application to Deep Fields and Implications for JWST Surveys",
+   "authors": "Messias, H.; Afonso, J.; Salvato, M.; et al.",
+   "first_author": "Messias, H.",
+   "pub": "The Astrophysical Journal",
+   "year": "2012",
+   "fulltext": "https://arxiv.org/pdf/1205.4764"
+  },
+  {
+   "url": "https://doi.org/10.1088/0004-637X/757/1/43",
+   "title": "Near-infrared Survey of the GOODS-North Field: Search for Luminous Galaxy Candidates at z >~ 6.5",
+   "authors": "Hathi, Nimish P.; Mobasher, Bahram; Capak, Peter; et al.",
+   "first_author": "Hathi, Nimish P.",
+   "pub": "The Astrophysical Journal",
+   "year": "2012",
+   "fulltext": "https://arxiv.org/pdf/1207.5798"
+  },
+  {
+   "url": "https://doi.org/10.1088/0004-637x/719/1/790",
+   "title": "A Multi-wavelength Approach to the Properties of Extremely Red Galaxy Populations. I. Contribution to the Star Formation Rate Density and Active Galactic Nucleus Content",
+   "authors": "Messias, H.; Afonso, J.; Hopkins, A.; et al.",
+   "first_author": "Messias, H.",
+   "pub": "The Astrophysical Journal",
+   "year": "2010",
+   "fulltext": "https://arxiv.org/pdf/1006.0978"
+  },
+  {
+   "url": "https://doi.org/10.1088/0004-637x/690/2/1074",
+   "title": "Relation Between Stellar Mass and Star-formation Activity in Galaxies",
+   "authors": "Mobasher, Bahram; Dahlen, Tomas; Hopkins, Andrew; et al.",
+   "first_author": "Mobasher, Bahram",
+   "pub": "The Astrophysical Journal",
+   "year": "2009",
+   "fulltext": "https://arxiv.org/pdf/0808.2746"
+  }
+ ]
+}

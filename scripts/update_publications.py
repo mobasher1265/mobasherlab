@@ -28,7 +28,7 @@ OUT = ROOT / "data" / "publications.json"
 # structural engineering whose papers live in other ADS collections.
 QUERY = 'author:"Mobasher, B" property:refereed database:astronomy'
 ROWS = 2000  # ADS maximum per request; the full record is ~430 papers
-FIELDS = "bibcode,title,author,pub,year,doi,citation_count"
+FIELDS = "bibcode,title,author,pub,year,doi,citation_count,identifier"
 
 
 def fetch(token: str) -> dict:
@@ -58,6 +58,14 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"</?[A-Za-z][^<>]*>", "", text)).strip()
 
 
+def full_text(identifiers):
+    """Free PDF on arXiv, if the paper has an arXiv identifier."""
+    for i in identifiers or []:
+        if i.startswith("arXiv:"):
+            return "https://arxiv.org/pdf/" + i[len("arXiv:"):]
+    return ""
+
+
 def short_authors(authors):
     if not authors:
         return ""
@@ -81,6 +89,7 @@ def main() -> int:
             "pub": clean(d.get("pub", "")),
             "year": d.get("year", ""),
             "citations": d.get("citation_count", 0),
+            "fulltext": full_text(d.get("identifier")),
         }
         for d in resp.get("docs", [])
     ]

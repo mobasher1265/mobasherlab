@@ -1,11 +1,14 @@
-/* Publications page: renders data/publications.json with search + filters.
-   The JSON is refreshed weekly from NASA ADS by .github/workflows/update-publications.yml. */
+/* Publications page: renders data/publications.json and data/publications_extra.json
+   with search. The first is refreshed weekly from NASA ADS by
+   .github/workflows/update-publications.yml; the second is edited by hand and
+   holds group papers and preprints the first one lacks. */
 (function () {
   'use strict';
 
   /* The page lists only papers whose FIRST author was in the group when the
-     paper came out. Every paper in data/publications.json already has Bahram
-     Mobasher as an author (that is the ADS query).
+     paper came out. Papers in data/publications.json all have Bahram Mobasher
+     as an author (that is the ADS query). Entries in the extra file are chosen
+     by hand and always shown.
        name:  ADS "Surname, I" (surname + first initial; accents ignored)
        from:  first year to count (omit if they published nothing before joining)
        until: last year to count = year they left + 1, because papers appear
@@ -32,24 +35,31 @@
     { name: 'U, V', from: 2012, until: 2015 }, { name: 'Miller, S', from: 2012, until: 2014 },
     { name: 'Mallery, R', from: 2010, until: 2013 }, { name: 'Tokoku, C', from: 2010, until: 2012 },
     { name: 'Hathi, N', from: 2008, until: 2011 }, { name: 'Messias, H', until: 2012 },
-    { name: 'Villanoeva, E', until: 2009 }, { name: 'Jenkins, L', from: 2005, until: 2008 },
-    { name: 'Puzia, T', from: 2003, until: 2007 }, { name: 'Afonso, J', until: 2003 },
-    { name: 'Georgakakis, A', until: 2000 }, { name: 'Stephenson, L', until: 1999 },
-    { name: 'Hopkins, A', until: 1998 }
+    { name: 'Villanoeva, E', until: 2009 }
   ];
+  // Bahram joined UCR in July 2007; papers from 2008 on are the UCR group's.
+  var SINCE = 2008;
+  // Exceptions to the dates above, by ADS bibcode.
+  // Published later, but the first author still gives UCR as an address:
+  var ALSO = ['2026ApJ..1000..225S', '2025ApJ...986..148J', '2024ApJS..273...10P',
+    '2023MNRAS.526.1512R', '2023ApJ...942...91C', '2021ApJ...908...47S',
+    '2017ApJS..228....7N', '2012ApJ...757...43H'];
+  // Published in time, but the first author's address is not UCR:
+  var NOT = ['2015ApJ...813...53M'];
   function norm(s) {
     return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   }
   var groupIndex = {};
   GROUP.forEach(function (g) { groupIndex[norm(g.name)] = g; });
   function isGroupPaper(p) {
-    if (!p.first_author) return false;
+    if (!p.first_author || NOT.indexOf(p.bibcode) !== -1) return false;
+    if (ALSO.indexOf(p.bibcode) !== -1) return true;
     var parts = p.first_author.split(',');
     if (parts.length < 2) return false;
     var g = groupIndex[norm(parts[0]) + ', ' + norm(parts[1]).charAt(0)];
     if (!g) return false;
     var y = parseInt(p.year, 10);
-    return !((g.from && y < g.from) || (g.until && y > g.until));
+    return y >= SINCE && !((g.from && y < g.from) || (g.until && y > g.until));
   }
 
   var JOURNAL_ABBR = {
@@ -118,10 +128,11 @@
       var items = byYear[y].map(function (p) {
         var journal = JOURNAL_ABBR[p.pub] || p.pub;
         return '<li class="pub">' +
-          '<a class="pub-title" href="https://ui.adsabs.harvard.edu/abs/' + encodeURIComponent(p.bibcode) +
-          '/abstract" target="_blank" rel="noopener">' + hl(p.title, terms) + '</a>' +
+          '<a class="pub-title" href="' + esc(p.url || 'https://ui.adsabs.harvard.edu/abs/' +
+            encodeURIComponent(p.bibcode) + '/abstract') + '" target="_blank" rel="noopener">' + hl(p.title, terms) + '</a>' +
           '<div class="pub-meta">' + hl(p.authors, terms) +
-          (journal ? ' · <span class="journal">' + hl(journal, terms) + '</span>' : '') + '</div>' +
+          (journal ? ' · <span class="journal">' + hl(journal, terms) + '</span>' : '') +
+          (p.fulltext ? ' · <a class="link" href="' + esc(p.fulltext) + '" target="_blank" rel="noopener" aria-label="Full text: ' + esc(p.title) + '">Full text</a>' : '') + '</div>' +
           '</li>';
       }).join('');
       return '<details class="pub-year"' + (openAll || i < 2 ? ' open' : '') + '>' +
@@ -137,18 +148,34 @@
     t = setTimeout(render, 120);
   });
 
-  fetch('data/publications.json', { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (data) {
+  function load(url) {
+    return fetch(url, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  // Same surname + same start of title = same paper, so an extra entry drops
+  // out by itself once the ADS list contains it.
+  function paperKey(p) {
+    return norm(p.first_author.split(',')[0]) + '|' +
+      norm(p.title).replace(/[^a-z0-9]/g, '').slice(0, 40);
+  }
+
+  Promise.all([
+    load('data/publications.json'),
+    load('data/publications_extra.json').catch(function () { return { papers: [] }; })
+  ])
+    .then(function (res) {
+      var data = res[0];
       var all = data.papers || [];
-      papers = all.filter(isGroupPaper).map(function (p) {
+      var seen = {};
+      all.forEach(function (p) { if (p.first_author) seen[paperKey(p)] = true; });
+      var extra = (res[1].papers || []).filter(function (p) { return !seen[paperKey(p)]; });
+      papers = all.filter(isGroupPaper).concat(extra).map(function (p) {
         p._hay = [p.title, p.authors, p.pub, JOURNAL_ABBR[p.pub] || '', p.year].join(' ').toLowerCase();
         return p;
       });
       if (updatedEl) {
-        updatedEl.textContent = papers.length + ' first-author papers by group members, selected from ' +
-          all.length + ' of Bahram Mobasher\u2019s ' + Number(data.total || all.length).toLocaleString() +
-          ' refereed papers on NASA ADS · last updated ' + (data.updated || '\u2014') + '.';
+        updatedEl.textContent = papers.length + ' first-author papers and preprints by group members, ' +
+          'from NASA ADS, Crossref and arXiv.';
       }
       render();
     })
